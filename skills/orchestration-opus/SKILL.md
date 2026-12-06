@@ -1,6 +1,6 @@
 ---
 name: orchestration-opus
-description: Planeja e coordena tarefas de desenvolvimento em ondas com subagentes nativos. Use quando o usuário pedir orquestração, delegação, execução paralela ou segunda opinião. Em tarefas comuns, trabalhe com a IA da sessão.
+description: Planeja e coordena tarefas de desenvolvimento em ondas com subagentes nativos. Use quando o usuário pedir orquestração, delegação, execução paralela, segunda opinião, reparo de CI no GitHub Actions ou revisão de segurança. Em tarefas comuns, trabalhe com a IA da sessão.
 license: MIT
 ---
 
@@ -9,6 +9,8 @@ license: MIT
 Mantenha o agente da conversa como coordenador. Inspecione o estado do projeto e use os agentes
 nativos do cliente quando o pedido autorizar delegação. Prefira execução direta quando o trabalho
 é pequeno, os passos dividem o mesmo contexto ou o custo de coordenação supera o ganho.
+Na execução direta, use a IA da sessão, mantenha planejamento, implementação e verificação
+no mesmo contexto e escolha esforço maior quando houver uma necessidade concreta.
 
 ## Escolher o fluxo
 
@@ -23,6 +25,21 @@ nativos do cliente quando o pedido autorizar delegação. Prefira execução dir
   nativo, em modo somente leitura. Indique o diff, o comportamento esperado, o foco da revisão e
   as checagens já feitas. Peça achados com arquivo, linha e evidência. Confirme os achados antes
   de sugerir ou aplicar mudanças dentro do escopo autorizado.
+- **Reparar CI.** Quando pedirem para investigar ou corrigir uma checagem do GitHub Actions, leia
+  [Reparo de CI](references/ci-repair.md). Distinga falha do código de falha de infraestrutura
+  antes de propor mudanças.
+- **Revisão de segurança.** Quando pedirem uma revisão de segurança, leia
+  [Revisão de segurança](references/security-review.md). É somente leitura, com escopo confirmado.
+
+## Menor mudança completa
+
+Aplique a regra do [Ponytail](https://github.com/DietrichGebert/ponytail) na execução direta e nos briefings: reaproveite o que o projeto já tem antes de adicionar código ou dependências. Escolha a menor mudança legível que cumpra todo o pedido e preserve os contratos, as validações e as verificações necessárias.
+
+Com o RTK ativo, a saída de Git, testes e builds chega resumida. Quando uma decisão depende da
+saída completa, como confirmar que algo não existe, diagnosticar uma falha ou revisar um diff, use
+`rtk bypass <comando>`. Resumo não prova ausência.
+
+Para uma dúvida concreta de API, migração ou configuração, confirme a versão da biblioteca no projeto. Use o MCP Context7, quando disponível, para buscar apenas o trecho relevante com uma consulta genérica. Sem Context7, consulte a documentação oficial da versão.
 
 ## Preparar a execução
 
